@@ -171,6 +171,7 @@ export class PortfolioComponent {
           this.toastService.showToast('Failed to Update Portfolio', 'error');
         },
         complete: () => {
+          this.onChangeFormStatus();
           this.router.navigate([this.router.url]);
         },
       });

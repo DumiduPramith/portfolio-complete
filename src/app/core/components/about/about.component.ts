@@ -93,6 +93,7 @@ export class AboutComponent {
           // this.formUtilService.checkDisabled(this.aboutForm);
         },
       });
+
     this.aboutFormStatusSubscription = this.aboutFormStatus$.subscribe(
       (status) => {
         this.aboutFormStatus = status;
@@ -163,7 +164,6 @@ export class AboutComponent {
   }
 
   onSubmit() {
-    console.log(this.aboutForm.value);
     this.abountUpdateServiceSubscription = this.aboutUpdateService
       .updateAbout(this.aboutForm.value)
       .subscribe({

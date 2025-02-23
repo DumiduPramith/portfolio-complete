@@ -1,5 +1,10 @@
 import { Component, ElementRef, inject, Input, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -20,9 +25,9 @@ export class UpdateSkillCardComponent {
 
   createCardFormGroup() {
     return this.fb.group({
-      name: [''],
-      description: [''],
-      iconUrl: [''],
+      name: ['', Validators.required],
+      description: ['', Validators.required],
+      iconUrl: ['', Validators.required],
       isActive: [true],
       index: [0],
     });
@@ -40,12 +45,14 @@ export class UpdateSkillCardComponent {
   }
 
   addCard() {
-    const nextIndex = this.FormArray.length;
-    this.cardFormGroup.patchValue({ index: nextIndex });
-    this.FormArray.push(this.cardFormGroup);
+    if (this.cardFormGroup.valid) {
+      const nextIndex = this.FormArray.length;
+      this.cardFormGroup.patchValue({ index: nextIndex });
+      this.FormArray.push(this.cardFormGroup);
 
-    this.clearCard();
-    this.cardFormGroup = this.createCardFormGroup();
+      this.clearCard();
+      this.cardFormGroup = this.createCardFormGroup();
+    }
   }
 
   clearCard() {

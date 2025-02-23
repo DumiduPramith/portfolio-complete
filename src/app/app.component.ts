@@ -7,6 +7,7 @@ import { LoginComponent } from './feature/components/login/login.component';
 import { AuthCheckService } from './shared/services/auth-check.service';
 import { ErrorService } from './core/services/error.service';
 import { ErrorPageComponent } from './core/components/error-page/error-page.component';
+import { ScreenSizeDirective } from './shared/directives/screen-size.directive';
 
 @Component({
   selector: 'app-root',
@@ -18,6 +19,7 @@ import { ErrorPageComponent } from './core/components/error-page/error-page.comp
     ToolbarComponent,
     LoginComponent,
     ErrorPageComponent,
+    ScreenSizeDirective,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',

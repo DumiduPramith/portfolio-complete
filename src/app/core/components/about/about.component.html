@@ -12,7 +12,7 @@
   ></app-text-field>
   <h4>Update Tech Stack</h4>
   <div
-    class="d-flex row ms-5"
+    class="d-flex row ms-5 gap-3"
     cdkDropList
     cdkDropListOrientation="mixed"
     [cdkDropListDisabled]="techFormArray.disabled"
@@ -21,7 +21,8 @@
     @for(skillFormGroup of techFormArray.controls; track $index; let i =
     $index){
     <app-skill-card
-      class="col-12 col-sm-6 col-md-4 col-xl-3 p-3"
+      class="user-select-none"
+      style="width: max-content"
       cdkDrag
       [skillFormGroup]="formUtilService.getFormGroup(skillFormGroup)"
       [skillFormArray]="techFormArray"
@@ -32,7 +33,7 @@
   <div class="mt-5">
     <h4>Update Tools</h4>
     <div
-      class="d-flex row ms-5"
+      class="d-flex row ms-5 gap-3"
       cdkDropList
       cdkDropListOrientation="mixed"
       [cdkDropListDisabled]="toolsFormArray.disabled"
@@ -41,7 +42,8 @@
       @for(toolFormGroup of toolsFormArray.controls; track $index; let i =
       $index){
       <app-skill-card
-        class="col-12 col-sm-6 col-md-4 col-xl-3 p-3"
+        class="user-select-none"
+        style="width: fit-content"
         [skillFormGroup]="formUtilService.getFormGroup(toolFormGroup)"
         [skillFormArray]="toolsFormArray"
         cdkDrag

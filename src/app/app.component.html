@@ -4,8 +4,8 @@
 
 <ng-template #RouterOutlet>
   <app-toolbar></app-toolbar>
-  <app-side-nav></app-side-nav>
-  <div class="main-content" id="mainContent">
+  <app-side-nav class="d-none d-lg-block"></app-side-nav>
+  <div class="main-content" id="mainContent" appScreenSize>
     <div class="p-4">
       <router-outlet></router-outlet>
     </div>
