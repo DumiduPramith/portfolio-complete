@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using porfolio_mongo_db.Areas.Home.Models;
 using porfolio_mongo_db.Areas.Home.Networks;
@@ -9,6 +10,7 @@ using porfolio_mongo_db.Data;
 namespace porfolio_mongo_db.Areas.Home.Controllers
 {
     [Route("api/admin/home/")]
+    [Authorize]
     [ApiController]
     public class HomeUpdateController : ControllerBase
     {

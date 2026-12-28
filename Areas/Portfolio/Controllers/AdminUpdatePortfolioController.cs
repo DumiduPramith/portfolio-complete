@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using porfolio_mongo_db.Areas.Home.Services;
 using MongoDB.Driver;
 using porfolio_mongo_db.Areas.Portfolio.Models;
 using porfolio_mongo_db.Areas.Profiles.Models;
@@ -7,6 +9,7 @@ using porfolio_mongo_db.Data;
 namespace porfolio_mongo_db.Areas.Portfolio.Controllers
 {
     [Route("api/admin/")]
+    [Authorize]
     [ApiController]
     public class AdminUpdatePortfolioController : ControllerBase
     {
@@ -26,6 +29,16 @@ namespace porfolio_mongo_db.Areas.Portfolio.Controllers
             {
                 return NotFound(new { message = "No Active profile found" });
             }
+            foreach (var image in portfolioOptions.Projects.Select(p => p.Image))
+            {
+                var url = ImageHelper.SaveIfDataUrl(image.url, "projects");
+                if (url != image.url)
+                {
+                    // shortcut: no separate thumbnail, add one if project images make the site slow
+                    image.url = image.smallUrl = url;
+                }
+            }
+
             activeProfile.PortfolioOptions = portfolioOptions;
             _profile.ReplaceOne(filter, activeProfile);
             return Ok(new { message = "Portfolio Updated" });

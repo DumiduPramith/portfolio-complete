@@ -14,7 +14,7 @@
                 }
                 byte[] pdfBytes = Convert.FromBase64String(base64String);
                 File.WriteAllBytes(filePath, pdfBytes);
-                return filePath;
+                return '/' + filePath.Replace('\\', '/');
             }
             catch (Exception e)
             {

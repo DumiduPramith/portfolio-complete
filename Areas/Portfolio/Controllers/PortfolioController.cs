@@ -33,7 +33,7 @@ namespace porfolio_mongo_db.Areas.Portfolio.Controllers
                 //filter technologies
                 project.Technologies = project.Technologies.Where(i => i.IsActive).ToArray();
                 //filter project urls
-                project.ProjectUrls = project.ProjectUrls.Where(i => i.IsActive).ToArray();
+                project.ProjectUrls = project.ProjectUrls.Where(i => i.IsActive && !string.IsNullOrEmpty(i.Url)).ToArray();
             }
 
             var response = JsonSerializationHelper.SerializeWithoutIsActive(portfolioOptions);

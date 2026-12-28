@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using porfolio_mongo_db.Areas.Profiles.Models;
 using porfolio_mongo_db.Data;
@@ -6,6 +7,7 @@ using porfolio_mongo_db.Data;
 namespace porfolio_mongo_db.Areas.Home.Controllers
 {
     [Route("api/admin/")]
+    [Authorize]
     [ApiController]
     public class AdminRetrieveHomeController : ControllerBase
     {

@@ -22,7 +22,7 @@
             var existingProfile = _profile.Find(filter).FirstOrDefault();
             var homeOptions = new Areas.Home.Models.HomeOptions
             {
-                ProfilePictureUrl = "/static/profile_pictures/default.jpg",
+                ProfilePictureUrl = "/static/Profile_Pictures/default.jpg",
                 BrandName = "Kevin",
                 FirstName = "Kevin",
                 LastName = "Kibet",

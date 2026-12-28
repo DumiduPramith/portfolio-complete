@@ -2,6 +2,14 @@
 {
     public static class ImageHelper
     {
+        // New images arrive as data URLs; images that are already saved keep their url.
+        public static string SaveIfDataUrl(string url, string folder)
+        {
+            return url.StartsWith("data:")
+                ? SaveBase64Image(url, Path.Combine("static", folder), $"{Guid.NewGuid():N}.png")
+                : url;
+        }
+
         public static string SaveBase64Image(string base64Image, string folderPath, string fileName)
         {
             try
@@ -18,7 +26,7 @@
                 }
                 string filePath = Path.Combine(folderPath, fileName);
                 File.WriteAllBytes(filePath, imageBytes);
-                return filePath;
+                return '/' + filePath.Replace('\\', '/');
             }
             catch (Exception ex)
             {

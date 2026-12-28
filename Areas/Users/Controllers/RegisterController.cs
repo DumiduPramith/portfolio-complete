@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using porfolio_mongo_db.Areas.Users.Models;
 using porfolio_mongo_db.Data;
@@ -16,12 +17,20 @@ namespace porfolio_mongo_db.Areas.Users.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> RegisterCustomer(User user)
+        public async Task<ActionResult> RegisterCustomer(RegisterRequest request)
         {
-            if (user == null)
+            // every account can edit the site, so only the first one can be created
+            if (await _users.Find(_ => true).AnyAsync())
             {
-                return BadRequest();
+                return StatusCode(StatusCodes.Status403Forbidden, new { message = "An admin account already exists" });
             }
+
+            var user = new User
+            {
+                Username = request.Username,
+                Email = request.Email.Trim().ToLowerInvariant(),
+            };
+            user.Password = new PasswordHasher<User>().HashPassword(user, request.Password);
             await _users.InsertOneAsync(user);
             return Ok(new { message = "Register Success" });
         }
