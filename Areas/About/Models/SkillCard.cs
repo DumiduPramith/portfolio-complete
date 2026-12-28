@@ -6,6 +6,7 @@
         public string Description { get; set; }
         public string IconUrl { get; set; }
         public bool IsActive { get; set; }
+        public int Index { get; set; }
     }
 
     public enum SkillLevel

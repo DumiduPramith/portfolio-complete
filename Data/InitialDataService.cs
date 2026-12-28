@@ -2,6 +2,7 @@
 {
     using MongoDB.Driver;
     using porfolio_mongo_db.Areas.About.Models;
+    using porfolio_mongo_db.Areas.Contact.Models;
     using porfolio_mongo_db.Areas.Home.Models;
     using porfolio_mongo_db.Areas.Portfolio.Models;
     using porfolio_mongo_db.Areas.Profiles.Models;
@@ -82,6 +83,7 @@
                         Description = SkillLevel.Expert.ToString(),
                         IsActive = true,
                         IconUrl = "/static/icons/skills/cs.png",
+                        Index = 0,
                     },
                     new SkillCard
                     {
@@ -89,6 +91,7 @@
                         Description = SkillLevel.Intermediate.ToString(),
                         IsActive = true,
                         IconUrl = "/static/icons/skills/python.png",
+                        Index = 1
                     },
                 },
                 Tools = new[]
@@ -99,6 +102,7 @@
                         Description = "code editor",
                         IsActive = true,
                         IconUrl = "/static/icons/tools/vs.png",
+                        Index = 0
                     },
                     new SkillCard
                     {
@@ -106,6 +110,7 @@
                         Description = "code editor",
                         IsActive = true,
                         IconUrl = "/static/icons/tools/pycharm.png",
+                        Index = 1
                     },
                 },
             };
@@ -129,7 +134,20 @@
                         },
                         IsActive = true,
                         index=0,
-                        Technologies = new[] { "Angular", "Figma" },
+                        Technologies = new[]{
+                            new Technology
+                            {
+                                Name = "Angular",
+                                IsActive = true,
+                                Index = 0,
+                            },
+                            new Technology
+                            {
+                                Name = "Figma",
+                                IsActive = true,
+                                Index = 1,
+                            },
+                        },
                         ProjectUrls = new[]
                         {
                             new ProjectUrl
@@ -151,13 +169,27 @@
                 },
             };
 
+            var contactOptions = new ContactOptions
+            {
+                Emails = new[]
+                {
+                    new Email
+                    {
+                        EmailAddress = "dumidu42@gmail.com",
+                        isActive = true,
+                        index = 0,
+                    }
+                }
+            };
+
             var initialProfile = new Profile
             {
                 ProfileName = "default",
                 IsActive = true,
                 HomeOptions = homeOptions,
                 AboutOptions = aboutOptions,
-                portfolioOptions = portfolioOptions,
+                PortfolioOptions = portfolioOptions,
+                ContactOptions = contactOptions,
             };
 
             if (existingProfile == null)

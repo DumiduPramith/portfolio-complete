@@ -2,6 +2,7 @@
 using MongoDB.Driver;
 using porfolio_mongo_db.Areas.Profiles.Models;
 using porfolio_mongo_db.Data;
+using porfolio_mongo_db.Utils;
 
 namespace porfolio_mongo_db.Areas.Portfolio.Controllers
 {
@@ -24,9 +25,19 @@ namespace porfolio_mongo_db.Areas.Portfolio.Controllers
             {
                 return NotFound("No Active profile found");
             }
-            var portfolioOptions = activeProfile.portfolioOptions;
+            var portfolioOptions = activeProfile.PortfolioOptions;
             portfolioOptions.Projects = portfolioOptions.Projects.Where(p => p.IsActive).ToArray();
-            return Ok(portfolioOptions);
+
+            foreach (var project in portfolioOptions.Projects)
+            {
+                //filter technologies
+                project.Technologies = project.Technologies.Where(i => i.IsActive).ToArray();
+                //filter project urls
+                project.ProjectUrls = project.ProjectUrls.Where(i => i.IsActive).ToArray();
+            }
+
+            var response = JsonSerializationHelper.SerializeWithoutIsActive(portfolioOptions);
+            return Content(response, "application/json");
         }
     }
 }
