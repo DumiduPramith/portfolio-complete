@@ -10,7 +10,8 @@ namespace porfolio_mongo_db.Data
         {
             _configuration = configuration;
 
-            var connectionString = _configuration.GetConnectionString("DbConnection");
+            var connectionString = _configuration.GetConnectionString("DbConnection")
+                ?? throw new InvalidOperationException("Set ConnectionStrings__DbConnection, or add it to appsettings.Local.json");
             var mongoUrl = MongoUrl.Create(connectionString);
             var mongoClient = new MongoClient(mongoUrl);
             _database = mongoClient.GetDatabase("test_db");

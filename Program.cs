@@ -8,6 +8,9 @@ using porfolio_mongo_db.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 
+// passwords for this computer, never committed
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
+
 builder.Services.AddControllers();
 
 builder.Services.AddOpenApi();

@@ -71,3 +71,5 @@ pubish/
 
 # Ignore Visual Studio Code specific files
 .vscode/
+# Passwords for this computer
+appsettings.Local.json
