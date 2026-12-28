@@ -1,11 +1,12 @@
 <div class="sidebar" id="sidebar">
   <div class="p-3">
-    <ul class="nav flex-column">
+    <ul class="nav nav-pills flex-column">
       <li class="nav-item">
         <a
-          class="nav-link active"
+          class="nav-link"
           [routerLink]="['/']"
-          routerLinkActive="router-link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="active"
           >Home</a
         >
       </li>
@@ -13,7 +14,7 @@
         <a
           class="nav-link"
           [routerLink]="['/about']"
-          routerLinkActive="router-link-active"
+          routerLinkActive="active"
           >About</a
         >
       </li>
@@ -21,7 +22,7 @@
         <a
           class="nav-link"
           [routerLink]="['/portfolio']"
-          routerLinkActive="router-link-active"
+          routerLinkActive="active"
           >Portfolio</a
         >
       </li>
@@ -29,7 +30,7 @@
         <a
           class="nav-link"
           [routerLink]="['/contact']"
-          routerLinkActive="router-link-active"
+          routerLinkActive="active"
           >Contact</a
         >
       </li>

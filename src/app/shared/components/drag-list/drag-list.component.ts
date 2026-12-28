@@ -52,7 +52,11 @@ export class DragListComponent {
   deleteProfession(index: number) {
     this.formArray.removeAt(index);
     this.updatePositions();
-    if (this.activeOne && this.formArray.length > 0) {
+    if (
+      this.activeOne &&
+      this.formArray.length > 0 &&
+      !this.formArray.controls.some((c) => c.get('isActive')?.value)
+    ) {
       this.formArray.controls[0].get('isActive')?.setValue(true);
     }
   }
@@ -72,9 +76,5 @@ export class DragListComponent {
     this.formArray.controls.forEach((control, index) => {
       control.patchValue({ index: index }, { emitEvent: false });
     });
-  }
-
-  ngOnInit() {
-    console.log(this.formArray);
   }
 }

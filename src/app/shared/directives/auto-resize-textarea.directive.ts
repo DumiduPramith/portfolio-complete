@@ -1,7 +1,7 @@
 import { Directive, ElementRef, HostListener } from '@angular/core';
 
 @Directive({
-  selector: '[textarea[autoResize]]',
+  selector: 'textarea[autoResize]',
   standalone: true,
 })
 export class AutoResizeTextareaDirective {
@@ -21,6 +21,5 @@ export class AutoResizeTextareaDirective {
     textarea.style.overflow = 'hidden';
     textarea.style.height = 'auto';
     textarea.style.height = textarea.scrollHeight + 'px';
-    console.log('textarea.scrollHeight', textarea.scrollHeight);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
@@ -18,6 +18,8 @@ import { FormUtilService } from '../../services/form-util.service';
 export class PortfolioCardComponent {
   @Input({ required: true }) formGroup!: FormGroup;
   @Input({ required: true }) formArray_!: FormArray;
+
+  @Output() edit = new EventEmitter<FormGroup>();
 
   formUtilService = inject(FormUtilService);
 
@@ -50,5 +52,4 @@ export class PortfolioCardComponent {
     );
   }
 
-  onUpdate() {}
 }

@@ -22,10 +22,7 @@ export class ErrorPageComponent {
   }
 
   reload() {
-    const lastState = this.errorService.getLastState();
-    if (lastState) {
-      this.errorService.clearError();
-    }
+    location.reload();
   }
 
   ngOnDestroy() {

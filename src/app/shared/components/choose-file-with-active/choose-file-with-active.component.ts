@@ -20,16 +20,21 @@ export class ChooseFileWithActiveComponent {
   oldValue: any = '';
 
   onFileChange(event: any) {
-    this.oldValue = this.formGroup.get(this.id)?.value;
     const file = event.target.files[0];
     if (file) {
+      if (!this.formGroup.get('isChanged')?.value) {
+        this.oldValue = this.formGroup.get(this.id)?.value;
+      }
       this.formGroup.get(this.id)?.setValue(file);
       this.formGroup.get('isChanged')?.setValue(true);
     }
   }
   faTimes = faTimes;
   clearFileInput() {
-    this.formGroup.get(this.id)?.setValue(this.oldValue);
+    if (this.formGroup.get('isChanged')?.value) {
+      this.formGroup.get(this.id)?.setValue(this.oldValue);
+      this.formGroup.get('isChanged')?.setValue(false);
+    }
 
     if (this.fileInput) {
       this.fileInput.nativeElement.value = '';

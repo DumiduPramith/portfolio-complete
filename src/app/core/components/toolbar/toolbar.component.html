@@ -1,22 +1,22 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
   <div class="container-fluid">
-    <!-- Brand and collapse icon -->
-    <a class="navbar-brand" href="#">Brand Name</a>
+    <a class="navbar-brand" href="/">Portfolio Admin</a>
     <button
       class="navbar-toggler"
       type="button"
       id="sidebarCollapse"
-      (click)="toggleNavbar()"
+      aria-label="Toggle menu"
+      (click)="toggleNav.emit()"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Notification and profile icons -->
-    <div class="ms-auto">
-      <a href="#" class="text-white me-3"
-        ><fa-icon [icon]="faBell"></fa-icon
-      ></a>
-      <a href="#" class="text-white"><fa-icon [icon]="faUser"></fa-icon></a>
-    </div>
+    <button
+      class="btn btn-outline-light btn-sm ms-auto"
+      type="button"
+      (click)="auth.logout()"
+    >
+      Log out
+    </button>
   </div>
 </nav>

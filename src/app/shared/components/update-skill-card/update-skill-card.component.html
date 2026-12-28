@@ -2,7 +2,7 @@
   <div class="col-md-6">
     <form id="cardForm" [formGroup]="cardFormGroup">
       <div class="mb-3">
-        <label for="imageUrl" class="form-label">Image URL</label>
+        <label for="imageUrl" class="form-label">Image (.png)</label>
         <input
           type="file"
           accept=".png"
@@ -39,7 +39,7 @@
         type="button"
         class="btn btn-primary me-3"
         (click)="addCard()"
-        [disabled]="FormArray.disabled"
+        [disabled]="FormArray.disabled || cardFormGroup.invalid"
       >
         Add Card
       </button>

@@ -1,16 +1,14 @@
-import { Component } from '@angular/core';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faBell, faUser } from '@fortawesome/free-solid-svg-icons';
+import { Component, EventEmitter, inject, Output } from '@angular/core';
+import { AuthCheckService } from '../../../shared/services/auth-check.service';
 
 @Component({
   selector: 'app-toolbar',
   standalone: true,
-  imports: [FontAwesomeModule],
+  imports: [],
   templateUrl: './toolbar.component.html',
   styleUrl: './toolbar.component.scss',
 })
 export class ToolbarComponent {
-  faBell = faBell;
-  faUser = faUser;
-  toggleNavbar() {}
+  auth = inject(AuthCheckService);
+  @Output() toggleNav = new EventEmitter<void>();
 }

@@ -90,7 +90,7 @@
     ></app-text-box-with-active> -->
     <div class="d-flex gap-3">
       <button
-        type="submit"
+        type="button"
         class="btn w-100"
         (click)="onChangeFormStatus()"
         [ngClass]="[!homeFormStatus ? 'btn-warning' : 'btn-danger']"
@@ -98,10 +98,10 @@
         {{ homeFormStatus ? "Disable" : "Edit" }}
       </button>
       <button
-        type="submit"
+        type="button"
         class="btn btn-success w-100"
         (click)="onSubmit()"
-        [disabled]="!homeFormStatus"
+        [disabled]="!homeFormStatus || homeForm.invalid"
       >
         Update Home
       </button>

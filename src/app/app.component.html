@@ -1,14 +1,14 @@
-<ng-container *ngIf="!isLoggedIn; else RouterOutlet">
-  <app-login (OnSuccessLogin)="onLoginSuccess()"></app-login>
-</ng-container>
-
-<ng-template #RouterOutlet>
-  <app-toolbar></app-toolbar>
-  <app-side-nav class="d-none d-lg-block"></app-side-nav>
-  <div class="main-content" id="mainContent" appScreenSize>
-    <div class="p-4">
-      <router-outlet></router-outlet>
-    </div>
+@if (isLoggedIn()) {
+<app-toolbar (toggleNav)="navOpen = !navOpen"></app-toolbar>
+<app-side-nav
+  class="d-lg-block"
+  [class.d-none]="!navOpen"
+  (click)="navOpen = false"
+></app-side-nav>
+}
+<div [class.main-content]="isLoggedIn()" id="mainContent" appScreenSize>
+  <div class="p-4">
+    <router-outlet></router-outlet>
   </div>
-</ng-template>
+</div>
 <app-error-page></app-error-page>

@@ -19,10 +19,9 @@
           </div>
         </div>
       </div>
-      <div class="blur-load" ng-class="{ loaded: isImageLoaded(project) }">
+      <div class="blur-load">
         <img
           [src]="formGroup.get('image')?.get('url')?.value"
-          ng-onload="setImageLoaded(project)"
           [alt]="formGroup.get('image')?.get('name')?.value"
           class="w-100 h-100 rounded-3xl"
           loading="lazy"
@@ -42,8 +41,9 @@
       <div class="d-flex justify-content-end align-items-center mb-2">
         @for(icon of
         formUtilService.getFormArray(formGroup.get('projectUrls')).controls;
-        track icon){ @if(icon.get('isActive')?.value){
-        <a target="_blank"
+        track icon){ @if(icon.get('isActive')?.value &&
+        icon.get('url')?.value){
+        <a target="_blank" rel="noopener" [href]="icon.get('url')?.value"
           ><img
             [src]="icon.get('iconUrl')?.value"
             [alt]="icon.get('iconName')?.value"
@@ -58,10 +58,10 @@
       <button
         type="submit"
         class="btn btn-success w-100"
-        (click)="onUpdate()"
+        (click)="edit.emit(formGroup)"
         [disabled]="formGroup.disabled"
       >
-        Update
+        Edit
       </button>
       <button
         type="submit"

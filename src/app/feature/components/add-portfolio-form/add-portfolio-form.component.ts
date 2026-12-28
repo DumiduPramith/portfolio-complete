@@ -3,7 +3,7 @@ import { ChooseFileComponent } from '../../../shared/components/choose-file/choo
 import { TextFieldComponent } from '../../../shared/components/text-field/text-field.component';
 import { TextBoxComponent } from '../../../shared/components/text-box/text-box.component';
 import { DragListComponent } from '../../../shared/components/drag-list/drag-list.component';
-import { FormArray, FormBuilder } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormUtilService } from '../../../shared/services/form-util.service';
 import { TextBoxWithActiveComponent } from '../../../shared/components/text-box-with-active/text-box-with-active.component';
 import { Observable, Subscription } from 'rxjs';
@@ -35,7 +35,7 @@ export class AddPortfolioFormComponent {
 
   private store = inject(Store);
 
-  newProjectForm = this.createProjectForm();
+  newProjectForm: FormGroup = this.createProjectForm();
 
   @Input({ required: true }) formArray_!: FormArray;
   @ViewChild('chooseFileComponent') chooseFileComponent!: ChooseFileComponent;
@@ -61,11 +61,11 @@ export class AddPortfolioFormComponent {
 
   createProjectForm() {
     return this.fb.group({
-      title: [''],
-      description: [''],
+      title: ['', Validators.required],
+      description: ['', Validators.required],
       image: this.fb.group({
         name: ['portfolio.png'],
-        url: [''],
+        url: ['', Validators.required],
         width: [''],
         height: [''],
         smallUrl: [''],
@@ -92,13 +92,30 @@ export class AddPortfolioFormComponent {
 
   addCard() {
     this.formArray_.push(this.newProjectForm);
-    console.log(this.newProjectForm);
+    this.clearCard();
+  }
+
+  // an edited project stays in the list, so its card changes while typing
+  get isEditing() {
+    return this.formArray_.controls.includes(this.newProjectForm);
+  }
+
+  edit(project: FormGroup) {
+    this.newProjectForm = project;
+    this.chooseFileComponent.clearFileInput();
+  }
+
+  // the list is replaced after a save, so stop editing the old copy
+  ngOnChanges() {
     this.newProjectForm = this.createProjectForm();
-    this.chooseFileComponent.ngOnInit();
+    if (!this.portfolioFormStatus) {
+      this.formUtilService.disableForm(this.newProjectForm);
+    }
   }
 
   clearCard() {
-    this.newProjectForm.reset();
+    this.newProjectForm = this.createProjectForm();
+    this.chooseFileComponent.clearFileInput();
   }
 
   ngOnDestroy() {

@@ -53,15 +53,11 @@ export class PortfolioComponent {
   private portfolioUpdateService = inject(UpdatePortfolioService);
   private portfolioUpdateServiceSubscription = Subscription.EMPTY;
 
-  imageUrlControllerSubscription: Subscription | undefined = Subscription.EMPTY;
-
   errorService = inject(ErrorService);
   dynamicFormBuilderService = inject(DynamicFormBuilderService);
 
   toastService = inject(ToastServiceService);
   private router = inject(Router);
-
-  formArrayLength = 0;
 
   constructor(private store: Store<{ form: FormState }>) {
     this.portfolioFormStatus$ = this.store.pipe(
@@ -81,25 +77,28 @@ export class PortfolioComponent {
       }
     );
 
+    this.loadPortfolio();
+  }
+
+  loadPortfolio() {
     this.portfolioFetchServiceSubscription = this.portfolioFetchService
       .fetchPortfolio()
       .subscribe({
         next: (response) => {
-          // console.log(response);
           this.portfolioForm =
             this.dynamicFormBuilderService.createFormGroup(response);
         },
         error: (error) => {
-          console.log(error);
+          console.error(error);
           this.errorService.setError(
             'Failed to load Update Portfolio Page',
             {}
           );
         },
         complete: () => {
-          console.log(this.portfolioForm);
-          this.formUtilService.disableForm(this.portfolioForm);
-          this.valueChangeDetection();
+          if (!this.portfolioFormStatus) {
+            this.formUtilService.disableForm(this.portfolioForm);
+          }
         },
       });
   }
@@ -108,29 +107,6 @@ export class PortfolioComponent {
     return this.fb.group({
       email: this.fb.array([]),
     });
-  }
-
-  valueChangeDetection() {
-    const projectsFormArray = this.portfolioForm.get('projects') as FormArray;
-    this.formArrayLength = projectsFormArray.length;
-
-    this.imageUrlControllerSubscription =
-      projectsFormArray.valueChanges.subscribe(async (value) => {
-        if (projectsFormArray.length > this.formArrayLength) {
-          const lastAddedFormGroup = projectsFormArray.at(
-            projectsFormArray.length - 1
-          ) as FormGroup;
-          const imageUrlController = lastAddedFormGroup.get('image.url');
-          if (imageUrlController) {
-            const [width, height] =
-              await this.imageUtilService.getImageDimensions(
-                imageUrlController.value
-              );
-            lastAddedFormGroup.get('image')?.patchValue({ width, height });
-          }
-        }
-        this.formArrayLength = projectsFormArray.length;
-      });
   }
 
   onChangeFormStatus() {
@@ -154,10 +130,16 @@ export class PortfolioComponent {
     return this.portfolioForm.get('projects') as FormArray;
   }
 
-  onSubmit() {
+  async onSubmit() {
     const data = this.portfolioForm.getRawValue();
-    console.log(data);
-    this.portfolioFetchServiceSubscription = this.portfolioUpdateService
+    for (const [index, project] of data.projects.entries()) {
+      project.index = index;
+      if (project.image.url.startsWith('data:')) {
+        [project.image.width, project.image.height] =
+          await this.imageUtilService.getImageDimensions(project.image.url);
+      }
+    }
+    this.portfolioUpdateServiceSubscription = this.portfolioUpdateService
       .updatePortfolio(data)
       .subscribe({
         next: (response) => {
@@ -165,9 +147,10 @@ export class PortfolioComponent {
             'Portfolio Updated Successfully',
             'success'
           );
+          this.loadPortfolio();
         },
         error: (error) => {
-          console.log(error);
+          console.error(error);
           this.toastService.showToast('Failed to Update Portfolio', 'error');
         },
         complete: () => {
@@ -187,10 +170,6 @@ export class PortfolioComponent {
 
     if (this.portfolioUpdateServiceSubscription) {
       this.portfolioUpdateServiceSubscription.unsubscribe();
-    }
-
-    if (this.imageUrlControllerSubscription) {
-      this.imageUrlControllerSubscription.unsubscribe();
     }
   }
 }

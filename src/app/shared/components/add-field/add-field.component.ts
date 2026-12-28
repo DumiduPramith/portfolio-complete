@@ -38,7 +38,6 @@ export class AddFieldComponent {
         input.reportValidity();
       }
     }
-    console.log(this.formArray);
   }
 
   visibleHideAll() {

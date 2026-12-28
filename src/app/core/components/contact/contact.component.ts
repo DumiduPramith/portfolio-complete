@@ -64,7 +64,9 @@ export class ContactComponent {
         },
         complete: () => {
           this.addToForm();
-          this.formUtilService.disableForm(this.contactForm);
+          if (!this.contactFormStatus) {
+            this.formUtilService.disableForm(this.contactForm);
+          }
         },
       });
 
@@ -105,7 +107,6 @@ export class ContactComponent {
         .updateContact(this.contactForm.value)
         .subscribe({
           next: (response) => {
-            console.log('Contact updated', response);
             this.toastService.showToast('Contact updated', 'Success');
           },
           error: (error) => {

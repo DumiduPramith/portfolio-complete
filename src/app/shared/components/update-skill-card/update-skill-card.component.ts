@@ -48,14 +48,15 @@ export class UpdateSkillCardComponent {
     if (this.cardFormGroup.valid) {
       const nextIndex = this.FormArray.length;
       this.cardFormGroup.patchValue({ index: nextIndex });
-      this.FormArray.push(this.cardFormGroup);
-
+      const card = this.cardFormGroup;
+      // swap first: the status handler would enable a card already in the list, forever
       this.clearCard();
-      this.cardFormGroup = this.createCardFormGroup();
+      this.FormArray.push(card);
     }
   }
 
   clearCard() {
+    this.cardFormGroup = this.createCardFormGroup();
     this.fileInput.nativeElement.value = '';
   }
 

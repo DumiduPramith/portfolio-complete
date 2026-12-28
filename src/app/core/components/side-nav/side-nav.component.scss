@@ -4,6 +4,8 @@
   position: fixed;
   top: 56px; /* Adjust for fixed navbar */
   left: 0;
+  z-index: 4; /* above the page when opened on small screens */
+  background-color: var(--bs-body-bg);
   transition: transform 0.3s ease;
 }
 .sidebar.collapsed {

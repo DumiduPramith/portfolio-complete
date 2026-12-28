@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class FetchAboutService {
-  private fetchAboutUrl = '/api/about/retrieve';
+  private fetchAboutUrl = '/api/admin/about/retrieve';
 
   constructor(private http: HttpClient) {}
 

@@ -63,11 +63,16 @@
     "
     formControlName_="url"
   ></app-text-box-with-active>
+  @if (isEditing) {
+  <button type="button" class="btn btn-primary" (click)="clearCard()">
+    Done editing
+  </button>
+  } @else {
   <button
     type="button"
     class="btn btn-primary me-3"
     (click)="addCard()"
-    [disabled]="formArray_.disabled"
+    [disabled]="formArray_.disabled || newProjectForm.invalid"
   >
     Add Card
   </button>
@@ -79,4 +84,5 @@
   >
     Clear Card
   </button>
+  }
 </div>

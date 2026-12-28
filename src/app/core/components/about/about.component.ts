@@ -75,6 +75,21 @@ export class AboutComponent {
       tools: this.fb.array([]),
     });
 
+    this.loadAbout();
+
+    this.aboutFormStatusSubscription = this.aboutFormStatus$.subscribe(
+      (status) => {
+        this.aboutFormStatus = status;
+        if (status) {
+          this.formUtilService.enableForm(this.aboutForm);
+        } else {
+          this.formUtilService.disableForm(this.aboutForm);
+        }
+      }
+    );
+  }
+
+  loadAbout() {
     this.aboutFetchServiceSubscription = this.aboutFetchService
       .fetchAbout()
       .subscribe({
@@ -89,21 +104,12 @@ export class AboutComponent {
           );
         },
         complete: () => {
-          this.formUtilService.disableForm(this.aboutForm);
+          if (!this.aboutFormStatus) {
+            this.formUtilService.disableForm(this.aboutForm);
+          }
           // this.formUtilService.checkDisabled(this.aboutForm);
         },
       });
-
-    this.aboutFormStatusSubscription = this.aboutFormStatus$.subscribe(
-      (status) => {
-        this.aboutFormStatus = status;
-        if (status) {
-          this.formUtilService.enableForm(this.aboutForm);
-        } else {
-          this.formUtilService.disableForm(this.aboutForm);
-        }
-      }
-    );
   }
 
   onChangeFormStatus() {
@@ -122,6 +128,7 @@ export class AboutComponent {
 
   setTechStack(techStack: any) {
     const techStackFormArray = this.techFormArray;
+    techStackFormArray.clear();
     techStack.forEach((tech: any) => {
       techStackFormArray.push(
         this.fb.group({
@@ -137,6 +144,7 @@ export class AboutComponent {
 
   setTools(tools: any) {
     const toolsFormArray = this.toolsFormArray;
+    toolsFormArray.clear();
     tools.forEach((tool: any) => {
       toolsFormArray.push(
         this.fb.group({
@@ -168,11 +176,11 @@ export class AboutComponent {
       .updateAbout(this.aboutForm.value)
       .subscribe({
         next: (data) => {
-          console.log('About data updated successfully: ', data);
           this.toastService.showToast(
             'About data updated successfully',
             'Close'
           );
+          this.loadAbout();
         },
         error: (err) => {
           console.error('Error updating about data: ', err);

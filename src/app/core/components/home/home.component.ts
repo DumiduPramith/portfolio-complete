@@ -121,7 +121,6 @@ export class HomeComponent {
       .fetchHome()
       .subscribe({
         next: (response) => {
-          console.log(response);
           this.HomeData = response;
           this.setFormValues(response);
         },
@@ -130,7 +129,9 @@ export class HomeComponent {
           this.errorService.setError('Error fetching home data', {});
         },
         complete: () => {
-          this.formUtilService.disableForm(this.homeForm);
+          if (!this.homeFormStatus) {
+            this.formUtilService.disableForm(this.homeForm);
+          }
         },
       });
 
@@ -151,7 +152,7 @@ export class HomeComponent {
   }
 
   async onSubmit() {
-    if (this.homeForm.get('resumeFile')?.get('isChanged')?.value) {
+    if (this.homeForm.get('resumeFile')?.get('resumeUrl')?.value instanceof File) {
       const file: File = this.homeForm
         .get('resumeFile')
         ?.get('resumeUrl')?.value;
@@ -163,15 +164,15 @@ export class HomeComponent {
           ?.patchValue(base64String);
       } catch (e) {
         console.error(e);
+        this.toastService.showToast('Could not read the resume file', 'Error');
+        return;
       }
     }
-    console.log(this.homeForm.value);
     const homeUpdateRequest = this.homeForm.value;
     this.homeUpdateServiceSubscription = this.homeUpdateService
       .updateHome(homeUpdateRequest)
       .subscribe({
         next: (response) => {
-          console.log(response);
           this.toastService.showToast('Home updated', 'Success');
         },
         error: (error) => {

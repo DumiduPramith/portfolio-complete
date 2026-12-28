@@ -17,20 +17,15 @@ export class UpdateProfilePicComponent {
   oldValue: any = '';
 
   onFileChange(event: Event) {
-    this.oldValue = this.profilePictureForm.get('profilePictureUrl')?.value;
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
+      if (!this.profilePictureForm.get('isChanged')?.value) {
+        this.oldValue = this.profilePictureForm.get('profilePictureUrl')?.value;
+      }
 
-      // Update the live preview
       const reader = new FileReader();
       reader.onload = (e: any) => {
-        const preview = document.getElementById(
-          'profilePreview'
-        ) as HTMLImageElement;
-        preview.src = e.target.result;
-
-        console.log(preview);
         // Update the form control values
         this.profilePictureForm.patchValue({
           profilePictureUrl: e.target.result, // Set the data URL
@@ -42,6 +37,9 @@ export class UpdateProfilePicComponent {
   }
 
   clearFileInput() {
+    if (!this.profilePictureForm.get('isChanged')?.value) {
+      return;
+    }
     this.profilePictureForm.patchValue({
       profilePictureUrl: this.oldValue,
       isChanged: false,
@@ -50,9 +48,5 @@ export class UpdateProfilePicComponent {
       'profilePicture'
     ) as HTMLInputElement;
     fileInput.value = '';
-    const preview = document.getElementById(
-      'profilePreview'
-    ) as HTMLImageElement;
-    preview.src = this.oldValue;
   }
 }

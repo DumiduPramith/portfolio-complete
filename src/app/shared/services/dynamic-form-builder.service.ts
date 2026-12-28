@@ -12,7 +12,7 @@ export class DynamicFormBuilderService {
     Object.keys(data).forEach((key) => {
       if (Array.isArray(data[key])) {
         group.addControl(key, this.createFormArray(data[key]));
-      } else if (typeof data[key] === 'object' && !Array.isArray(data[key])) {
+      } else if (typeof data[key] === 'object' && data[key] !== null) {
         group.addControl(key, this.createFormGroup(data[key]));
       } else {
         group.addControl(key, new FormControl(data[key]));

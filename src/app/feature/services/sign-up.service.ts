@@ -1,9 +1,13 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SignUpService {
+  private http = inject(HttpClient);
 
-  constructor() { }
+  register(username: string, email: string, password: string) {
+    return this.http.post('/api/register', { username, email, password });
+  }
 }
